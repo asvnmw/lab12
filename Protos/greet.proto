@@ -1,0 +1,18 @@
+   syntax = "proto3";
+
+   option csharp_namespace = "GrpcBackend";
+
+   package student;
+
+   service StudentService {
+     rpc GetStudent (StudentRequest) returns (StudentReply);
+   }
+
+   message StudentRequest {
+     int32 id = 1;
+   }
+
+   message StudentReply {
+     string name = 1;
+     string group = 2;
+   }
