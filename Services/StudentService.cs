@@ -1,17 +1,17 @@
-   using Grpc.Core;
-   using GrpcBackend; // Убедитесь, что пространство имен совпадает с option csharp_namespace
+using Grpc.Core;
+using GrpcBackend;
 
-   namespace GrpcBackend.Services
-   {
-       public class StudentService : StudentService.StudentServiceBase
-       {
-           public override Task<StudentReply> GetStudent(StudentRequest request, ServerCallContext context)
-           {
-               return Task.FromResult(new StudentReply
-               {
-                   Name = "Иванов Иван",
-                   Group = "БИСТ-25-1"
-               });
-           }
-       }
-   }
+namespace GrpcBackend.Services
+{
+    public class StudentServiceImpl : StudentService.StudentServiceBase
+    {
+        public override Task<StudentReply> GetStudent(StudentRequest request, ServerCallContext context)
+        {
+            return Task.FromResult(new StudentReply
+            {
+                Name = "Горохова Анастасия",
+                Group = "БИСТ-24-2"
+            });
+        }
+    }
+}
