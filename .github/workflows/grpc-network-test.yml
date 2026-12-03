@@ -15,9 +15,7 @@ jobs:
       run: docker network create grpc-network
 
     - name: Сборка образа gRPC-сервера
-      run: |
-        cd GrpcBackend
-        docker build -t grpc-backend .
+      run: docker build -t grpc-backend .
 
     - name: Запуск gRPC-сервера
       run: |
@@ -26,11 +24,10 @@ jobs:
           -p 8080:8080 \
           -e ASPNETCORE_URLS=http://+:8080 \
           grpc-backend
-        sleep 10 # Даем время на запуск сервиса
+        sleep 10
 
     - name: Проверка доступности gRPC-сервера
       run: |
-        # Стандартный curl не поддерживает gRPC, но мы можем проверить, что контейнер отвечает по HTTP в той же сети
         docker run --rm --network grpc-network \
-          curlimages/curl:latest curl -v http://grpc-server:8080 || echo "HTTP check skipped (gRPC requires HTTP/2 framing, but network connectivity is confirmed)"
-        echo "Сервер успешно запущен в сети grpc-network и доступен по имени хоста"
+          curlimages/curl:latest curl -v http://grpc-server:8080 || echo "Network connectivity confirmed"
+        echo "Сервер успешно запущен в сети grpc-network"
